@@ -34,7 +34,7 @@ a{color:inherit}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1;
 .word.l{right:calc(50% + clamp(18px,3.4vw,56px))}.word.r{left:calc(50% + clamp(18px,3.4vw,56px))}
 .note{position:absolute;bottom:clamp(20px,4.5vh,44px);font-size:16px;max-width:27ch;pointer-events:none;will-change:transform}
 .note.l{left:max(4vw,18px)}.note.r{right:max(4vw,18px);text-align:right}
-#pull{position:absolute;left:50%;top:0;width:64px;height:128px;margin:-20px 0 0 -32px;padding:0;border:0;background:none;cursor:grab;touch-action:none;will-change:transform;color:inherit}
+#pull{position:absolute;left:50%;top:0;width:64px;height:128px;margin:-27px 0 0 -32px;padding:0;border:0;background:none;cursor:grab;touch-action:none;will-change:transform;color:inherit}
 #pull:active{cursor:grabbing}#pull svg{width:64px;height:128px;display:block;filter:drop-shadow(0 7px 7px #0008)}
 header{position:absolute;inset:0 0 auto;z-index:9;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:20px;font-size:15px;pointer-events:none}
 header>*{pointer-events:auto}
@@ -60,7 +60,9 @@ dt{font:500 25px/1.15 var(--serif)}dd{margin:0;color:#e3e9ff}
 .sw i{width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 1px #ffffff80}
 .sw [aria-pressed=true] i{box-shadow:0 0 0 3px var(--ink),0 0 0 5px #fff}
 .duo{display:grid;grid-template-columns:1fr 1fr}
-.duo h3{font-size:clamp(34px,6vw,96px);line-height:.92;padding:clamp(90px,15vw,230px) max(4vw,18px) clamp(24px,3vw,44px)}
+.duo div{position:relative;overflow:hidden;display:flex;align-items:flex-end;height:clamp(280px,40vw,620px);padding:0 max(4vw,18px) clamp(24px,3vw,44px)}
+.duo canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+.duo h3{position:relative;pointer-events:none;font-size:clamp(34px,6vw,96px);line-height:.92}
 
 .faq{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(24px,6vw,96px);padding-block:clamp(56px,8vw,120px)}
 .faq h2{font-size:clamp(40px,5vw,76px)}
@@ -149,7 +151,7 @@ footer small{font-size:14px;margin-left:auto}
 <path d="M360 212V588" stroke="#dfe5f2" stroke-width="9" stroke-dasharray="4 4"/><rect x="351" y="212" width="18" height="24" rx="4" fill="#fff"/><rect x="355" y="236" width="10" height="34" rx="4" fill="#fff"/>
 </svg>
 <dl><div><dt>Hood</dt><dd>Very oversized, with plenty of space inside.</dd></div><div><dt>Sleeves</dt><dd>Three darts in each give them shape.</dd></div><div><dt>Pockets</dt><dd>Slanted to meet your hands, and roomy.</dd></div><div><dt>Zip</dt><dd>Metal, by Riri of Switzerland.</dd></div><div><dt>Edges</dt><dd>Elastic at the cuffs and waist.</dd></div></dl></div></section>
-<section class="duo" id="colors" aria-label="Colors"><h3 style="background:#111a33">Midnight Navy</h3><h3 style="background:#17171a">Onyx</h3></section>
+<section class="duo" id="colors" aria-label="Colors"><div style="background:#111a33"><canvas data-beads aria-hidden="true"></canvas><h3>Midnight Navy</h3></div><div style="background:#17171a"><canvas data-beads aria-hidden="true"></canvas><h3>Onyx</h3></div></section>
 <section class="faq pad" id="questions"><h2>Questions</h2><div>
 <details open><summary>Can I wear it in the rain?</summary><p>Yes. The neoprene is waterproof, so water beads up and rolls off.</p></details>
 <details><summary>When does it come out?</summary><p>February. People on the early access list hear first.</p></details>
@@ -175,6 +177,21 @@ const TONES={navy:['Midnight Navy','#111a33',[.05,.078,.165]],onyx:['Onyx','#171
 let tone=[...TONES.navy[2]],want=TONES.navy[2],dirty=true;
 document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const t=TONES[b.dataset.c];document.querySelectorAll('[data-c]').forEach(o=>o.setAttribute('aria-pressed',o===b));$('#tone').textContent=t[0];want=t[2];dirty=true;if(calm){tone=[...want];draw()}}));
 
+/* water beads on the two color panels; pointer adds more */
+document.querySelectorAll('[data-beads]').forEach(c=>{
+  const x=c.getContext('2d');let w=0,h=0,put=[];
+  const fits=(a,b,r)=>!((b>h*.64&&a<w*.78)||(b<70&&a<330))&&put.every(p=>(p[0]-a)**2+(p[1]-b)**2>(p[2]+r+2)**2);
+  const bead=([a,b,r])=>{x.fillStyle='#0006';x.beginPath();x.ellipse(a+r*.15,b+r*.35,r,r,0,0,7);x.fill();
+    const f=x.createRadialGradient(a-r*.2,b-r*.5,0,a,b,r);f.addColorStop(0,'#ffffff12');f.addColorStop(.7,'#ffffff20');f.addColorStop(1,'#ffffff66');x.fillStyle=f;x.beginPath();x.arc(a,b,r,0,7);x.fill();
+    x.fillStyle='#ffffffe0';x.beginPath();x.ellipse(a-r*.36,b-r*.42,r*.2,r*.13,-.7,0,7);x.fill();x.strokeStyle='#ffffff80';x.lineWidth=r*.12;x.beginPath();x.arc(a,b,r*.76,.5,2.2);x.stroke()};
+  const fill=()=>{if(c.clientWidth===w&&c.clientHeight===h)return;w=c.clientWidth;h=c.clientHeight;put=[];const d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
+    const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#ffffff1f');g.addColorStop(.55,'#ffffff05');g.addColorStop(1,'#0000003d');x.fillStyle=g;x.fillRect(0,0,w,h);
+    for(let i=0;i<w*h/1100;i++){const r=1.2+Math.random()**7*18,a=R(0,w),b=R(0,h);if(fits(a,b,r))put.push([a,b,r])}put.forEach(bead)};
+  new ResizeObserver(fill).observe(c);
+  const pour=(e,n)=>{const o=c.getBoundingClientRect();for(let i=0;i<n&&put.length<900;i++){const a=e.clientX-o.left+R(-34,34),b=e.clientY-o.top+R(-34,34),r=R(1.5,n>3?13:8);if(fits(a,b,r)){const p=[a,b,r];put.push(p);bead(p)}}};
+  c.addEventListener('pointermove',e=>pour(e,2));c.addEventListener('pointerdown',e=>pour(e,14));
+});
+
 const stage=$('#stage'),ride=$('#ride'),cv=$('#cloth'),pull=$('#pull'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true});
 const START=.15;let W,H,D,prog=START,drops=[];
 /* half-width of the opening at height y; the shader repeats this formula */
@@ -195,7 +212,7 @@ void main(){
  float open=.6*size.x*pow(max(0.,(sy-p.y)/size.y),1.15)*wide;
  float d=abs(x)-open;
  float row=p.y/8.+(s>0.?.5:0.),ty=fract(row);
- float tooth=step(.06,ty)*step(ty,.56)*step(-5.,d)*step(d,7.);
+ float tooth=step(.06,ty)*step(ty,.56)*step(-min(5.,max(0.,open-3.)*.35),d)*step(d,7.)*(open>0.&&open<4.?0.:1.);
  if(d<0.&&tooth<.5){float sh=smoothstep(-90.,0.,d);gl_FragColor=vec4(0.,.01,.06,1.)*sh*sh*.62;return;}
  if(tooth>.5){float g=(ty-.06)/.5;vec3 m=mix(vec3(.96,.97,1.),vec3(.36,.38,.42),smoothstep(.1,1.,g));m*=mix(.75,1.08,smoothstep(7.,-3.,d));gl_FragColor=vec4(m,1.);return;}
  vec2 q=vec2(s*d,p.y);
@@ -250,10 +267,11 @@ function step(){
       for(const e of drops)if(e!==d&&!e.x0&&e.r<=d.r&&Math.hypot(e.x-d.x,e.y-d.y)<d.r*.95+e.r*.7){e.x0=1;d.r=Math.min(34,Math.cbrt(d.r**3+e.r**3))}
       if(d.y>H+50)d.x0=1}}
   if(drops.length<150&&Math.random()<.12){add(R(0,W),R(0,H),R(2,7));moving=true}
-  drops=drops.filter(d=>!d.x0);return moving;
+  drops=drops.filter(d=>!d.x0&&(d.r<3||d.v||prog>START+.02||!busy(d.x,d.y,d.r)));return moving;
 }
 const movers=[...document.querySelectorAll('[data-side]')];
-let tops=[];
+let tops=[],zones=[];
+const busy=(x,y,r)=>{const a=x+(x<W/2?-1:1)*half(y);return zones.some(z=>a>z[0]-r&&a<z[1]+r&&y>z[2]-r&&y<z[3]+r)};
 function draw(){
   if(dead)return;
   dx.setTransform(D,0,0,D,0,0);dx.clearRect(0,0,W,H);for(const d of drops){const w=d.r*2.5,h=w*(1+Math.min(d.v*.04,.35)),o=half(d.y+d.r*(prog<.9?-.6:0)),x=d.x+(d.x<W/2?-o:o);if(x>-60&&x<W+60)dx.drawImage(sp,x-w/2,d.y-h/2,w,h)}
@@ -272,8 +290,10 @@ pull.addEventListener('pointerdown',e=>{grab=e.clientY-prog*H*1.95;moved=false;p
 pull.addEventListener('pointermove',e=>{if(grab===null)return;moved=true;scrollTo({top:toScroll(Math.max(START,(e.clientY-grab)/(H*1.95))),behavior:'instant'});read();if(calm)draw()});
 pull.addEventListener('pointerup',()=>{if(moved&&prog>.27)open_();grab=null});
 const open_=()=>scrollTo({top:toScroll(1),behavior:calm?'instant':'smooth'});
-pull.addEventListener('click',()=>{if(!moved)open_()});
-document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open_();const t=setInterval(()=>{if(prog>.7){clearInterval(t);$('#mail').focus({preventScroll:true})}},80);setTimeout(()=>clearInterval(t),2500)}));
+pull.addEventListener('pointercancel',()=>{grab=null});
+pull.addEventListener('click',e=>{if(!moved||e.detail===0){open_();if(e.detail===0)land()}moved=false});
+document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open_();land()}));
+function land(){const t=setInterval(()=>{if(prog>.7){clearInterval(t);$('#mail').focus({preventScroll:true})}},80);setTimeout(()=>clearInterval(t),4000)}
 let lp=[0,0];
 cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(Math.hypot(x-lp[0],y-lp[1])<13)return;lp=[x,y];const o=half(y),dd=x-W/2,s=Math.sign(dd);if(Math.abs(dd)<o+10)return;
   add(x-s*o+R(-9,9),y+R(-9,9),R(2.5,9));dirty=true;if(calm)draw()});
@@ -281,7 +301,8 @@ cv.addEventListener('pointerdown',e=>{const b=cv.getBoundingClientRect(),x=e.cli
 let seen=true,dead=false;
 function plain(){dead=true;cv.style.display=pull.style.display='none';document.querySelectorAll('.word,.note').forEach(n=>n.style.display='none');$('#inside').inert=false;ride.style.height='auto'}
 function loop(){if(dead)return;if(seen){const m=prog<.7&&step();for(let i=0;i<3;i++){const k=want[i]-tone[i];if(Math.abs(k)>.0004){tone[i]+=k*.08;dirty=true}}if(m||dirty){dirty=false;draw()}}requestAnimationFrame(loop)}
-function measure(){movers.forEach(m=>m.style.transform='');const o=stage.getBoundingClientRect().top;tops=movers.map(m=>{const b=m.getBoundingClientRect();return b.top-o+b.height*.35})}
+function measure(){movers.forEach(m=>m.style.transform='');const o=stage.getBoundingClientRect().top;tops=movers.map(m=>{const b=m.getBoundingClientRect();return b.top-o+b.height*.35});
+  zones=[...document.querySelectorAll('.note,header nav,.menu,.mark')].map(n=>n.getBoundingClientRect()).filter(b=>b.width).map(b=>[b.left,b.right,b.top-o,b.bottom-o]);drops=drops.filter(d=>d.r<3||!busy(d.x,d.y,d.r))}
 try{
   const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
   const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
