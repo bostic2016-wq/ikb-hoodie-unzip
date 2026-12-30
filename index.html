@@ -3,37 +3,298 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>I.K.B. Hoodie homepage concepts</title>
+<title>I.K.B. Hoodie by Kaiden Le’Roy</title>
+<meta name="description" content="A waterproof neoprene zip hoodie in Midnight Navy and Onyx. Arriving in February.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KAIDEN LE’ROY">
+<meta property="og:title" content="I.K.B. Hoodie by Kaiden Le’Roy">
+<meta property="og:description" content="A waterproof neoprene zip hoodie in Midnight Navy and Onyx. Arriving in February.">
+<meta property="og:url" content="https://bostic2016-wq.github.io/ikb-hoodie-unzip/">
+<meta property="og:image" content="https://bostic2016-wq.github.io/ikb-hoodie-unzip/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111a33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23002fa7'/%3E%3Cpath d='M16 6c5 7 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 7-13Z' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+:root{color-scheme:light;--blue:#002fa7;--ink:#0a0f22;--serif:"Crimson Pro",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;font:17px/1.5 "Hanken Grotesk",system-ui,sans-serif;color:#0b1128;background:#fff}
-header,footer{padding:20px max(3vw,18px);display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;align-items:baseline}
-h1{margin:0;font:600 27px/1 "Crimson Pro",Georgia,serif;letter-spacing:-.015em}p{margin:0}
-main{display:grid;grid-template-columns:1fr 1fr}
-main a{position:relative;min-height:min(74svh,760px);display:flex;flex-direction:column;justify-content:flex-end;padding:max(3vw,20px);text-decoration:none;overflow:hidden;isolation:isolate}
-main a:focus-visible{outline:4px solid #002fa7;outline-offset:-4px}
-h2{margin:0 0 8px;font:500 clamp(46px,6.4vw,104px)/.88 "Crimson Pro",Georgia,serif;letter-spacing:-.02em}
-main p{max-width:32ch}
-main u{margin-top:16px;text-underline-offset:5px;font-weight:500}
-.a{color:#0b1128;background:#dcdcd8 url("https://images.squarespace-cdn.com/content/v1/5f69805d7c8d703c0fb4250c/4636ac63-5ee6-4009-9c65-b9aace58534c/IMG_9556.jpeg?format=1500w") 50% 0/cover}
-.a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#e6e9ee00 34%,#e6e9eef2 68%)}
-.b{color:#fff;background:linear-gradient(115deg,#0d1530,#1d2c5e 38%,#0a1026 62%,#141f45)}
-.b::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:76%;height:56%;transform:translateX(-50%);background:#002fa7;clip-path:polygon(0 0,100% 0,50% 100%)}
-.b::after{content:"";position:absolute;z-index:-1;left:50%;top:56%;bottom:0;width:10px;transform:translateX(-50%);background:repeating-linear-gradient(#dfe3ea 0 4px,#4d535e 4px 8px)}
-footer{font-size:15px;color:#4b5068}
-@media(max-width:760px){main{grid-template-columns:1fr}main a{min-height:76svh}}
+body{margin:0;background:var(--blue);color:#fff;font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1;margin:0;letter-spacing:-.012em;text-wrap:balance}p{margin:0}
+.pad{padding-inline:max(4vw,18px)}
+.ride{height:270svh;position:relative}
+.stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--blue)}
+.inside{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:90px 18px 30px}
+.inside h2{font-size:clamp(52px,9vw,140px);line-height:.88;max-width:9ch}
+.inside p{margin-top:22px;max-width:38ch}
+#cloth{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.word{position:absolute;top:57%;font:500 clamp(44px,11.4vw,184px)/.8 var(--serif);letter-spacing:-.03em;pointer-events:none;white-space:nowrap;will-change:transform;margin:0}
+.word.l{right:calc(50% + clamp(18px,3.4vw,56px))}.word.r{left:calc(50% + clamp(18px,3.4vw,56px))}
+.note{position:absolute;bottom:clamp(20px,4.5vh,44px);font-size:16px;max-width:27ch;pointer-events:none;will-change:transform}
+.note.l{left:max(4vw,18px)}.note.r{right:max(4vw,18px);text-align:right}
+#pull{position:absolute;left:50%;top:0;width:64px;height:128px;margin:-20px 0 0 -32px;padding:0;border:0;background:none;cursor:grab;touch-action:none;will-change:transform;color:inherit}
+#pull:active{cursor:grabbing}#pull svg{width:64px;height:128px;display:block;filter:drop-shadow(0 7px 7px #0008)}
+header{position:absolute;inset:0 0 auto;z-index:9;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:20px;font-size:15px;pointer-events:none}
+header>*{pointer-events:auto}
+header nav{display:flex;gap:22px}header .end{justify-content:flex-end}
+header a{text-decoration:none;padding:10px 0}header a:hover{text-decoration:underline;text-underline-offset:5px}
+.mark{font:600 clamp(22px,2.3vw,32px)/1 var(--serif);letter-spacing:-.015em;white-space:nowrap}
+form{display:flex;margin-top:28px;width:min(440px,100%);background:#fff}
+input{flex:1;border:0;background:none;padding:0 16px;font:inherit;font-size:16px;color:var(--ink);height:54px;outline:0}
+form button{font:500 16px/1 "Hanken Grotesk",sans-serif;height:54px;padding:0 20px;border:0;background:var(--ink);color:#fff;cursor:pointer;white-space:nowrap}
+form button:hover{background:#26304f}
+form:focus-within,a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.said{min-height:1.6em;font-size:15px;margin-top:8px!important}
+
+.worn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:stretch}
+.worn .pic{background:#dcdcd8 var(--photo) 50% 6%/cover no-repeat;min-height:min(112vh,1000px)}
+.specs{padding:clamp(48px,7vw,110px) max(5vw,18px)}
+.specs p{max-width:50ch;margin-bottom:18px}.specs h3{font-size:34px;margin:clamp(36px,5vw,72px) 0 14px}.specs h2{font-size:clamp(40px,5vw,76px);margin-bottom:clamp(28px,4vw,56px)}
+dl{margin:0}dl div{display:grid;grid-template-columns:7.5em 1fr;gap:20px;padding:20px 0;border-top:1px solid #ffffff55}
+dt{font:500 25px/1.15 var(--serif)}dd{margin:0;color:#e3e9ff}
+
+.sw{display:flex;gap:4px;justify-content:flex-end;margin:0 -8px 4px;pointer-events:auto}
+.sw button{width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.sw i{width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 1px #ffffff80}
+.sw [aria-pressed=true] i{box-shadow:0 0 0 3px var(--ink),0 0 0 5px #fff}
+.duo{display:grid;grid-template-columns:1fr 1fr}
+.duo h3{font-size:clamp(34px,6vw,96px);line-height:.92;padding:clamp(90px,15vw,230px) max(4vw,18px) clamp(24px,3vw,44px)}
+
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(24px,6vw,96px);padding-block:clamp(56px,8vw,120px)}
+.faq h2{font-size:clamp(40px,5vw,76px)}
+.faq details{border-top:1px solid currentColor}.faq details:last-child{border-bottom:1px solid currentColor}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0;font:500 25px/1.15 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font:400 28px/1 "Hanken Grotesk",sans-serif}.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 40px 22px 0;max-width:56ch}
+summary:focus-visible{outline:3px solid;outline-offset:3px}
+.menu{display:none;position:relative}.menu summary{list-style:none;cursor:pointer;padding:12px 0;font-size:16px}.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:0;top:100%;background:#fff;color:#0b1128;display:grid;min-width:210px;padding:8px 20px;box-shadow:0 14px 40px #0005;z-index:20}
+.menu a{padding:13px 0;font-size:17px;border-bottom:1px solid #0b112822}.menu a:last-child{border:0}
+.skip{position:absolute;left:12px;top:-80px;background:#fff;color:#0b1128;padding:12px 16px;z-index:50}.skip:focus{top:12px}
+.said a{color:inherit}
+.flat{background:#fff;color:var(--ink);padding-block:clamp(56px,8vw,110px)}
+.flat h2{font-size:clamp(40px,5.6vw,84px);margin-bottom:clamp(20px,3vw,40px)}
+.plan{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.plan svg{width:100%;height:auto;background:var(--blue);padding:clamp(14px,3vw,44px);display:block}
+.flat dl div{border-color:#0a0f2233}.flat dd{color:#333a55}
+.faq{background:var(--ink)}
+footer{padding-block:40px 28px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline}
+footer small{font-size:14px;margin-left:auto}
+@media(max-width:820px){
+ header{grid-template-columns:1fr;justify-items:center}header nav{display:none}.menu{display:block;position:absolute;right:18px;top:14px}
+ .faq,.plan{grid-template-columns:1fr}
+ .word{top:52%;font-size:18vw}.word.r{top:63%}.word.l{right:calc(50% + 24px)}.word.r{left:calc(50% + 24px);font-size:14.4vw}
+ .note{font-size:15px;max-width:38vw}
+ .worn{grid-template-columns:1fr}.worn .pic{min-height:118vw}
+ dl div{grid-template-columns:1fr;gap:4px}
+ footer small{margin:0}
+}
+@media(max-width:420px){form button{padding:0 13px}}
 </style>
 </head>
 <body>
-<header><h1>KAIDEN LE’ROY</h1><p>Two homepage concepts for the I.K.B. Hoodie</p></header>
-<main>
-  <a class="a" href="mock-a-wet-glass.html"><h2>Wet glass</h2><p>The hoodie sits behind a rainy window. Wipe it clear.</p><u>Open this one</u></a>
-  <a class="b" href="mock-b-unzip.html"><h2>Unzip</h2><p>The page is the hoodie. Add water, then pull the zip.</p><u>Open this one</u></a>
+<a class="skip" href="#inside" data-jump>Skip to early access</a>
+<noscript><style>.word,.note,#pull,#cloth{display:none!important}</style></noscript>
+<main id="top">
+<div class="ride" id="ride"><section class="stage" id="stage">
+  <div class="inside" id="inside">
+    <h2>Arrives in February</h2>
+    <p>The first cut-and-sew piece from Kaiden Le’Roy. Join the list to order before anyone else.</p>
+    <form><input id="mail" type="email" required placeholder="Email address" aria-label="Email address"><button>Get early access</button></form>
+    <p class="said" role="status"></p>
+  </div>
+  <canvas id="cloth" aria-hidden="true"></canvas>
+  <h1 style="margin:0;font-size:inherit"><span class="word l" data-side="-1">I.K.B.</span> <span class="word r" data-side="1">Hoodie</span></h1>
+  <p class="note l" data-side="-1">Waterproof neoprene. Move across it to add water, then pull the zip.</p>
+  <div class="note r" data-side="1"><div class="sw" role="group" aria-label="Color"><button data-c="navy" aria-pressed="true" aria-label="Midnight Navy"><i style="background:#1a2750"></i></button><button data-c="onyx" aria-pressed="false" aria-label="Onyx"><i style="background:#2b2b2e"></i></button></div><span id="tone">Midnight Navy</span></div>
+<header class="pad">
+  <nav aria-label="Main"><a href="#worn">Fabric</a><a href="#details">Details</a><a href="#questions">Questions</a><a href="https://www.kaidenleroy.com/store">Shop</a></nav>
+  <a class="mark" href="#top">KAIDEN LE’ROY</a>
+  <nav class="end" aria-label="Early access"><a href="#inside" data-jump>Early access</a></nav>
+  <details class="menu"><summary>Menu</summary><div><a href="#worn">Fabric</a><a href="#details">Details</a><a href="#colors">Colors</a><a href="#questions">Questions</a><a href="#inside" data-jump>Early access</a><a href="https://www.kaidenleroy.com/store">Shop</a></div></details>
+</header>
+  <button id="pull" aria-label="Unzip to see early access"><svg viewBox="0 0 64 128"><defs><linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#6f757e"/><stop offset=".3" stop-color="#f7f8fa"/><stop offset=".62" stop-color="#a9afb8"/><stop offset="1" stop-color="#565b64"/></linearGradient></defs>
+    <path d="M14 4h36l5 20-9 24H18L9 24Z" fill="url(#m)" stroke="#3d424b"/><path d="M27 9h10v24a5 5 0 0 1-10 0Z" fill="#4b515b"/>
+    <path d="M23 30q9-9 18 0l-2 15H25Z" fill="url(#m)" stroke="#3d424b"/>
+    <path fill-rule="evenodd" d="M24 42h16l5 66a13 13 0 0 1-26 0Zm4 40-2 25a6 6 0 0 0 12 0l-2-25Z" fill="url(#m)" stroke="#3d424b"/></svg></button>
+</section></div>
+
+<section class="worn" id="worn">
+  <div class="pic" role="img" aria-label="Model wearing the navy I.K.B. Hoodie open over a white shirt, with a black shoulder bag"></div>
+  <div class="specs">
+    <h2>The fabric of dive suits</h2>
+    <p>Neoprene is a rubber foam full of tiny bubbles. Each one is sealed off from the next, so water can’t soak through. The trapped gas also slows heat on its way out.</p>
+    <p>It holds its shape too, which is where the hoodie’s full, rounded outline comes from.</p>
+    <h3>Designed in New York by Jahmir</h3>
+    <p>A self-taught designer, and the person behind Kaiden Le’Roy. This is the brand’s first cut-and-sew piece.</p>
+    <p><a href="https://www.kaidenleroy.com/store">Shop American Desires, out now</a></p>
+  </div>
+</section>
+
+<section class="flat pad" id="details"><h2>The details</h2><div class="plan">
+<svg viewBox="0 0 720 640" role="img" aria-label="Front drawing of the hoodie showing the hood, sleeve darts, slanted pockets, zip and elastic edges">
+<g fill="#0c1a4a" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M236 158C176 178 140 236 116 330C100 396 92 452 100 494C108 520 176 522 190 496C200 440 212 392 236 352Z"/>
+<path d="M484 158C544 178 580 236 604 330C620 396 628 452 620 494C612 520 544 522 530 496C520 440 508 392 484 352Z"/>
+<path d="M236 158C286 138 434 138 484 158C500 250 504 400 496 532C410 552 310 552 224 532C216 400 220 250 236 158Z"/>
+<path d="M262 154C244 74 296 22 360 22S476 74 458 154C430 184 396 200 360 214C324 200 290 184 262 154Z"/>
+<path d="M300 146C292 92 322 62 360 62S428 92 420 146C404 172 384 190 360 204C336 190 316 172 300 146Z" fill="#002fa7"/>
+<path d="M224 532C310 552 410 552 496 532L492 574C408 594 312 594 228 574Z"/><path d="M98 482C118 506 176 506 194 482L190 522C172 544 118 544 102 522Z"/><path d="M622 482C602 506 544 506 526 482L530 522C548 544 602 544 618 522Z"/></g>
+<g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M344 372L252 520M376 372L468 520"/><path d="M118 352L160 366M110 384L156 392M106 416L154 416M602 352L560 366M610 384L564 392M614 416L566 416"/>
+<path stroke-width="1.4" d="M242 548v32M262 551v32M282 554v32M302 556v32M322 557v32M342 558v32M378 558v32M398 557v32M418 556v32M438 554v32M458 551v32M478 548v32M114 502v32M130 507v32M146 508v32M162 507v32M178 502v32M606 502v32M590 507v32M574 508v32M558 507v32M542 502v32"/></g>
+<path d="M360 212V588" stroke="#dfe5f2" stroke-width="9" stroke-dasharray="4 4"/><rect x="351" y="212" width="18" height="24" rx="4" fill="#fff"/><rect x="355" y="236" width="10" height="34" rx="4" fill="#fff"/>
+</svg>
+<dl><div><dt>Hood</dt><dd>Very oversized, with plenty of space inside.</dd></div><div><dt>Sleeves</dt><dd>Three darts in each give them shape.</dd></div><div><dt>Pockets</dt><dd>Slanted to meet your hands, and roomy.</dd></div><div><dt>Zip</dt><dd>Metal, by Riri of Switzerland.</dd></div><div><dt>Edges</dt><dd>Elastic at the cuffs and waist.</dd></div></dl></div></section>
+<section class="duo" id="colors" aria-label="Colors"><h3 style="background:#111a33">Midnight Navy</h3><h3 style="background:#17171a">Onyx</h3></section>
+<section class="faq pad" id="questions"><h2>Questions</h2><div>
+<details open><summary>Can I wear it in the rain?</summary><p>Yes. The neoprene is waterproof, so water beads up and rolls off.</p></details>
+<details><summary>When does it come out?</summary><p>February. People on the early access list hear first.</p></details>
+<details><summary>What colors are there?</summary><p>Two: Midnight Navy and Onyx.</p></details>
+<details><summary>How does it fit?</summary><p>Very oversized through the body, sleeves and hood. Measurements will be posted before release.</p></details>
+<details><summary>How much is it?</summary><p>The price hasn’t been announced yet.</p></details>
+<details><summary>Is it warm?</summary><p>Yes. Neoprene holds heat well, so you can layer light underneath.</p></details>
+<details><summary>How do I wash it?</summary><p>By hand in cool water, then air dry. Keep it away from dryers and irons.</p></details>
+</div></section>
 </main>
-<footer><p>Early concepts, not the live store. Signup forms don’t send anything.</p><p>Works on phones and computers.</p></footer>
+<footer class="pad"><a href="https://www.instagram.com/kaiden.leroy/">Instagram</a><a href="https://www.youtube.com/channel/UCYljQ_OHX5A-g0BmDZxTP9w">YouTube</a><a href="https://www.kaidenleroy.com/store">Shop</a><a href="https://www.kaidenleroy.com/privacy-policy">Privacy</a><a href="#inside" data-jump>Early access</a><small>© 2026 Kaiden Le’Roy. Preview site.</small></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),R=(a,b)=>a+Math.random()*(b-a),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.documentElement.style.setProperty('--photo','url("https://images.squarespace-cdn.com/content/v1/5f69805d7c8d703c0fb4250c/4636ac63-5ee6-4009-9c65-b9aace58534c/IMG_9556.jpeg?format=1500w")');
+document.querySelectorAll('form').forEach(f=>{const said=f.parentElement.querySelector('.said'),box=f.querySelector('input');f.noValidate=true;
+  f.addEventListener('submit',e=>{e.preventDefault();const v=box.value.trim(),ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)&&v.length<255;box.setAttribute('aria-invalid',!ok);
+    if(!ok){said.textContent=v?'That email doesn’t look right. Check it and try again.':'Enter your email address first.';box.focus();return}
+    said.textContent='This is a preview, so your email wasn’t saved. The live list is at ';const a=document.createElement('a');a.href='https://www.kaidenleroy.com/';a.textContent='kaidenleroy.com';said.append(a,'.');box.value=''})});
+document.querySelectorAll('.menu').forEach(m=>{m.addEventListener('click',e=>{if(e.target.closest('a'))m.open=false});document.addEventListener('click',e=>{if(!m.contains(e.target))m.open=false});m.addEventListener('keydown',e=>{if(e.key==='Escape'){m.open=false;m.querySelector('summary').focus()}})});
+const TONES={navy:['Midnight Navy','#111a33',[.05,.078,.165]],onyx:['Onyx','#17171a',[.062,.062,.07]]};
+let tone=[...TONES.navy[2]],want=TONES.navy[2],dirty=true;
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const t=TONES[b.dataset.c];document.querySelectorAll('[data-c]').forEach(o=>o.setAttribute('aria-pressed',o===b));$('#tone').textContent=t[0];want=t[2];dirty=true;if(calm){tone=[...want];draw()}}));
+
+const stage=$('#stage'),ride=$('#ride'),cv=$('#cloth'),pull=$('#pull'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true});
+const START=.15;let W,H,D,prog=START,drops=[];
+/* half-width of the opening at height y; the shader repeats this formula */
+const half=y=>{const sy=prog*H*1.95,k=Math.max(0,(sy-y)/H);return .6*W*Math.pow(k,1.15)*(W<820?2.4:1)};
+
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FS=`precision highp float;
+uniform sampler2D drops;uniform vec2 size;uniform float dpr,prog,wide;uniform vec3 tone;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float cloth(vec2 q){float s=sign(q.x),x=abs(q.x);vec2 k=vec2(x,q.y)/size.y;
+ float v=ns(k*vec2(2.1,1.5)+s*7.)*.62+ns(k*vec2(4.6,2.4)+s*3.)*.2;
+ v+=sin((k.y*1.5-k.x*2.2+ns(k*2.+s)*.9)*6.)*.07;return v;}
+float seam(vec2 q){vec2 k=vec2(abs(q.x),q.y)/size.y;float c=.6+pow(max(k.x-.0,0.),1.25)*.86;return (k.y-c)*size.y*.76;}
+void main(){
+ vec2 p=vec2(gl_FragCoord.x,size.y*dpr-gl_FragCoord.y)/dpr;
+ float cx=size.x*.5,x=p.x-cx,s=x<0.?-1.:1.,sy=prog*size.y*1.95;
+ float open=.6*size.x*pow(max(0.,(sy-p.y)/size.y),1.15)*wide;
+ float d=abs(x)-open;
+ float row=p.y/8.+(s>0.?.5:0.),ty=fract(row);
+ float tooth=step(.06,ty)*step(ty,.56)*step(-5.,d)*step(d,7.);
+ if(d<0.&&tooth<.5){float sh=smoothstep(-90.,0.,d);gl_FragColor=vec4(0.,.01,.06,1.)*sh*sh*.62;return;}
+ if(tooth>.5){float g=(ty-.06)/.5;vec3 m=mix(vec3(.96,.97,1.),vec3(.36,.38,.42),smoothstep(.1,1.,g));m*=mix(.75,1.08,smoothstep(7.,-3.,d));gl_FragColor=vec4(m,1.);return;}
+ vec2 q=vec2(s*d,p.y);
+ float e=5.;
+ vec2 g=vec2(cloth(q+vec2(e,0.))-cloth(q-vec2(e,0.)),cloth(q+vec2(0.,e))-cloth(q-vec2(0.,e)))*size.y/e*.5;
+ float lit=clamp(.42-g.x*.17-g.y*.24,0.,1.25);
+ vec3 base=tone*(.42+lit*1.5);
+ base+=vec3(.5,.6,.9)*pow(clamp(lit,0.,1.),4.)*.055;
+ float knit=sin(q.x*3.14159/1.7)*sin((q.y+abs(sin(q.x*.92))*1.2)*3.14159/2.1);
+ base*=1.+knit*.055;base*=1.+(h1(floor(p*1.4))-.5)*.09;
+ float sm=seam(q);
+ float far=smoothstep(16.,40.,d);
+ base*=1.-smoothstep(5.,0.,abs(sm-2.))*.55*far;base+=tone*smoothstep(7.,0.,abs(sm+6.))*1.05*far;
+ base*=1.-smoothstep(26.,0.,sm)*step(0.,sm)*.34*far;
+ float st=step(fract(q.x/9.),.62)*smoothstep(1.1,.3,abs(sm+17.));base=mix(base,base*2.1,st*.5*far);
+ float tape=smoothstep(19.,17.5,d);base=mix(base,tone*.42*(1.+.3*sin(p.y*2.2)),tape);
+ base+=tone*smoothstep(4.,0.,abs(d-22.))*1.3;
+ float st2=step(fract(p.y/9.),.62)*smoothstep(1.1,.3,abs(d-33.));base=mix(base,base*2.2,st2*.5);
+ vec2 u=p;
+ vec4 w=texture2D(drops,u/size);
+ float a=smoothstep(.3,.4,w.a)*step(9.,d);
+ float sh=smoothstep(.12,.55,texture2D(drops,(u-vec2(3.,8.))/size).a);
+ base*=1.-sh*(1.-a)*.6;
+ if(a>0.){vec2 n=(w.rg-.5)*2.;float l=min(length(n),1.);
+  vec3 c=base*1.12+tone*.35;
+  c*=mix(.5,1.25,smoothstep(-.9,.7,n.y));
+  c+=vec3(.30,.44,.92)*smoothstep(.15,.95,n.y)*smoothstep(1.02,.55,l)*.62;
+  c+=vec3(.55,.66,.95)*pow(l,5.)*.34;
+  c+=vec3(1.)*smoothstep(.2,.09,distance(n*vec2(1.,1.35),vec2(-.34,-.62)))*.95;
+  c+=vec3(.8,.88,1.)*smoothstep(.1,.02,distance(n,vec2(.42,.46)))*.5;
+  base=mix(base,c,a);}
+ base*=1.-.35*smoothstep(.45,1.1,length((p/size-.5)*vec2(1.,.9)));
+ gl_FragColor=vec4(base,1.);}`;
+const dc=document.createElement('canvas'),dx=dc.getContext('2d'),sp=document.createElement('canvas');sp.width=sp.height=128;{
+  const x=sp.getContext('2d'),m=x.createImageData(128,128);
+  for(let j=0;j<128;j++)for(let i=0;i<128;i++){const a=(i-63.5)/64,b=(j-63.5)/64,l=a*a+b*b,o=(j*128+i)*4;m.data[o]=127.5+Math.max(-1,Math.min(1,a*1.2))*127;m.data[o+1]=127.5+Math.max(-1,Math.min(1,b*1.2))*127;m.data[o+2]=128;m.data[o+3]=l<1?255*(1-l):0}x.putImageData(m,0,0)}
+const loc={};
+function add(x,y,r,v=0){
+  for(const e of drops)if(Math.hypot(e.x-x,e.y-y)<(e.r+r)*.92){e.r=Math.min(34,Math.cbrt(e.r**3+r**3));return}
+  drops.push({x,y,r,v})}
+function size(){
+  const w=stage.clientWidth,h=stage.clientHeight;if(w===W&&Math.abs(h-H)<90)return;W=w;H=h;D=Math.min(devicePixelRatio||1,2);
+  cv.width=dc.width=W*D;cv.height=dc.height=H*D;drops=[];
+  const n=Math.min(230,W*H/4300);for(let i=0;i<n*3&&drops.length<n;i++){const r=2.2+Math.random()**6*(W<820?20:29),x=R(0,W),y=R(0,H);if(drops.every(e=>Math.hypot(e.x-x,e.y-y)>e.r+r+3))drops.push({x,y,r,v:0})}
+  if(gl){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(loc.size,W,H);gl.uniform1f(loc.dpr,D);gl.uniform1f(loc.wide,W<820?2.4:1)}
+}
+function step(){
+  let moving=false;
+  for(const d of drops){
+    if(d.r>23&&!d.v&&Math.random()<.02)d.v=.5;
+    if(d.v){moving=true;d.v=Math.min(d.v*1.045,11);d.y+=d.v;d.x+=Math.sin(d.y*.02+d.r)*.35;
+      for(const e of drops)if(e!==d&&!e.x0&&e.r<=d.r&&Math.hypot(e.x-d.x,e.y-d.y)<d.r*.95+e.r*.7){e.x0=1;d.r=Math.min(34,Math.cbrt(d.r**3+e.r**3))}
+      if(d.y>H+50)d.x0=1}}
+  if(drops.length<150&&Math.random()<.12){add(R(0,W),R(0,H),R(2,7));moving=true}
+  drops=drops.filter(d=>!d.x0);return moving;
+}
+const movers=[...document.querySelectorAll('[data-side]')];
+let tops=[];
+function draw(){
+  if(dead)return;
+  dx.setTransform(D,0,0,D,0,0);dx.clearRect(0,0,W,H);for(const d of drops){const w=d.r*2.5,h=w*(1+Math.min(d.v*.04,.35)),o=half(d.y+d.r*(prog<.9?-.6:0)),x=d.x+(d.x<W/2?-o:o);if(x>-60&&x<W+60)dx.drawImage(sp,x-w/2,d.y-h/2,w,h)}
+  gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,dc);
+  gl.uniform1f(loc.prog,prog);gl.uniform3f(loc.tone,...tone);gl.drawArrays(gl.TRIANGLES,0,3);place();
+}
+function place(){
+  movers.forEach((m,i)=>{const o=half(tops[i]);m.style.transform=`translateX(${m.dataset.side*o}px)`});
+  const sy=prog*H*1.95;pull.style.transform=`translateY(${sy}px)`;pull.style.visibility=sy>H+40?'hidden':'visible';
+  const done=prog>.62;cv.style.pointerEvents=done?'none':'auto';$('#inside').inert=!done;
+}
+function read(){const r=ride.getBoundingClientRect(),f=Math.max(0,Math.min(1,-r.top/(r.height-H)));prog=START+(1-START)*Math.min(1,f*1.12);dirty=true}
+const toScroll=p=>ride.offsetTop+(p-START)/(1-START)/1.12*(ride.offsetHeight-H);
+let grab=null,moved=false;
+pull.addEventListener('pointerdown',e=>{grab=e.clientY-prog*H*1.95;moved=false;pull.setPointerCapture(e.pointerId)});
+pull.addEventListener('pointermove',e=>{if(grab===null)return;moved=true;scrollTo({top:toScroll(Math.max(START,(e.clientY-grab)/(H*1.95))),behavior:'instant'});read();if(calm)draw()});
+pull.addEventListener('pointerup',()=>{if(moved&&prog>.27)open_();grab=null});
+const open_=()=>scrollTo({top:toScroll(1),behavior:calm?'instant':'smooth'});
+pull.addEventListener('click',()=>{if(!moved)open_()});
+document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open_();const t=setInterval(()=>{if(prog>.7){clearInterval(t);$('#mail').focus({preventScroll:true})}},80);setTimeout(()=>clearInterval(t),2500)}));
+let lp=[0,0];
+cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(Math.hypot(x-lp[0],y-lp[1])<13)return;lp=[x,y];const o=half(y),dd=x-W/2,s=Math.sign(dd);if(Math.abs(dd)<o+10)return;
+  add(x-s*o+R(-9,9),y+R(-9,9),R(2.5,9));dirty=true;if(calm)draw()});
+cv.addEventListener('pointerdown',e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,o=half(y),s=Math.sign(x-W/2);if(Math.abs(x-W/2)<o+10)return;for(let i=0;i<16;i++)add(x-s*o+R(-46,46),y+R(-46,46),R(3,13));dirty=true;if(calm)draw()});
+let seen=true,dead=false;
+function plain(){dead=true;cv.style.display=pull.style.display='none';document.querySelectorAll('.word,.note').forEach(n=>n.style.display='none');$('#inside').inert=false;ride.style.height='auto'}
+function loop(){if(dead)return;if(seen){const m=prog<.7&&step();for(let i=0;i<3;i++){const k=want[i]-tone[i];if(Math.abs(k)>.0004){tone[i]+=k*.08;dirty=true}}if(m||dirty){dirty=false;draw()}}requestAnimationFrame(loop)}
+function measure(){movers.forEach(m=>m.style.transform='');const o=stage.getBoundingClientRect().top;tops=movers.map(m=>{const b=m.getBoundingClientRect();return b.top-o+b.height*.35})}
+try{
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+  const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  for(const n of['drops','size','dpr','prog','wide','tone'])loc[n]=gl.getUniformLocation(P,n);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+  size();measure();read();draw();
+  addEventListener('scroll',()=>{read();if(calm)draw()},{passive:true});
+  addEventListener('resize',()=>{size();measure();read();draw()});
+  document.fonts.ready.then(()=>{measure();draw()});
+  const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(stage);
+  if(!calm)loop();
+  cv.addEventListener('webglcontextlost',plain);
+}catch(e){console.error(e);plain()}
+}
+</script>
 </body>
 </html>
